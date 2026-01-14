@@ -8,15 +8,16 @@ function NewClient() {
     lastName: '',
     email: '',
     phone: '',
-    age: '',
-    concerns: '',
-    previousTherapy: '',
-    insurance: '',
-    emergencyContact: '',
+    currentRole: '',
+    yearsInTech: '',
+    businessStage: '',
+    businessIdea: '',
+    servicesInterested: [],
+    timeline: '',
     howDidYouHear: '',
     additionalInfo: ''
   })
-  
+
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState(null)
   const [errors, setErrors] = useState({})
@@ -35,116 +36,135 @@ function NewClient() {
     }
   }
 
+  const handleCheckboxChange = (e) => {
+    const { value, checked } = e.target
+    setFormData(prev => ({
+      ...prev,
+      servicesInterested: checked
+        ? [...prev.servicesInterested, value]
+        : prev.servicesInterested.filter(item => item !== value)
+    }))
+  }
+
   const validateForm = () => {
     const newErrors = {}
-    
+
     if (!formData.firstName.trim()) {
       newErrors.firstName = 'First name is required'
     }
-    
+
     if (!formData.lastName.trim()) {
       newErrors.lastName = 'Last name is required'
     }
-    
+
     if (!formData.email.trim()) {
       newErrors.email = 'Email is required'
     } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
       newErrors.email = 'Email is invalid'
     }
-    
+
     if (!formData.phone.trim()) {
       newErrors.phone = 'Phone number is required'
     }
-    
-    if (!formData.concerns.trim()) {
-      newErrors.concerns = 'Please describe your primary concerns'
+
+    if (!formData.businessIdea.trim()) {
+      newErrors.businessIdea = 'Please tell us about your business idea or goals'
     }
-    
+
     return newErrors
   }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    
+
     const newErrors = validateForm()
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors)
       return
     }
-    
+
     setIsSubmitting(true)
     setSubmitStatus(null)
-    
+
     try {
       const response = await submitNewClientRequest(formData)
-      
+
       setSubmitStatus({
         type: 'success',
-        message: 'Your request has been submitted successfully! We will review your information and contact you within 24-48 hours to discuss next steps.'
+        message: "Thanks for reaching out! I'll review your information and get back to you within 24-48 hours to discuss how I can help."
       })
-      
+
       // Reset form
       setFormData({
         firstName: '',
         lastName: '',
         email: '',
         phone: '',
-        age: '',
-        concerns: '',
-        previousTherapy: '',
-        insurance: '',
-        emergencyContact: '',
+        currentRole: '',
+        yearsInTech: '',
+        businessStage: '',
+        businessIdea: '',
+        servicesInterested: [],
+        timeline: '',
         howDidYouHear: '',
         additionalInfo: ''
       })
-      
+
     } catch (error) {
       setSubmitStatus({
         type: 'error',
-        message: 'There was an error submitting your request. Please try again or call us directly at (555) 123-4567.'
+        message: 'There was an error submitting your request. Please try again or email hello@GetThom.com directly.'
       })
     } finally {
       setIsSubmitting(false)
     }
   }
 
+  const services = [
+    { value: 'business-formation', label: 'Business Formation' },
+    { value: 'business-financial', label: 'Business Financial Planning' },
+    { value: 'marketing', label: 'Marketing Strategy' },
+    { value: 'operations', label: 'Operations & Technology' },
+    { value: 'personal-financial', label: 'Personal Financial Planning' },
+    { value: 'coaching', label: '1-on-1 Coaching' }
+  ]
+
   return (
     <div className="new-client">
       <div className="container">
         <div className="page-header">
-          <h1>New Client Request</h1>
+          <h1>Get Started</h1>
           <p>
-            Thank you for considering therapy with Peaceful Mind Therapy. 
-            Please complete this form to help us understand your needs better.
+            Ready to explore what's next? Tell me a bit about yourself and your goals,
+            and I'll reach out to discuss how I can help.
           </p>
         </div>
 
         <div className="new-client-content">
           <div className="client-info">
             <div className="info-card">
-              <h3>Getting Started</h3>
+              <h3>Who This Is For</h3>
               <p>
-                This form helps us understand your background and therapeutic needs.
-                All information is confidential and will only be used to provide you
-                with the best possible care.
+                Tech professionals who are ready to leave their careers and build
+                something of their own—whether you have a clear idea or are still exploring.
               </p>
             </div>
-            
+
             <div className="info-card">
               <h3>What Happens Next?</h3>
               <ol>
-                <li>We'll review your information within 24-48 hours</li>
-                <li>We'll contact you to discuss your needs</li>
-                <li>If we're a good fit, we'll schedule your first session</li>
-                <li>If not, we'll help you find the right therapist</li>
+                <li>I'll review your information within 24-48 hours</li>
+                <li>We'll schedule a free 30-minute consultation</li>
+                <li>We'll discuss your goals and create a plan</li>
+                <li>You decide if coaching is right for you</li>
               </ol>
             </div>
 
             <div className="info-card">
-              <h3>Insurance & Fees</h3>
+              <h3>No Pressure</h3>
               <p>
-                We accept most major insurance plans. We'll verify your coverage
-                and discuss any out-of-pocket costs before your first session.
+                The initial consultation is free with no obligation. It's a chance
+                for us to see if we're a good fit for working together.
               </p>
             </div>
           </div>
@@ -157,7 +177,7 @@ function NewClient() {
                 </div>
               )}
 
-              <h3 className="form-section-title">Personal Information</h3>
+              <h3 className="form-section-title">Contact Information</h3>
 
               <div className="form-row">
                 <div className="form-group">
@@ -236,99 +256,131 @@ function NewClient() {
                 </div>
               </div>
 
-              <div className="form-group">
-                <label htmlFor="age" className="form-label">
-                  Age (Optional)
-                </label>
-                <input
-                  type="number"
-                  id="age"
-                  name="age"
-                  value={formData.age}
-                  onChange={handleChange}
-                  className="form-input"
-                  min="18"
-                  max="120"
-                  disabled={isSubmitting}
-                />
+              <h3 className="form-section-title">Your Background</h3>
+
+              <div className="form-row">
+                <div className="form-group">
+                  <label htmlFor="currentRole" className="form-label">
+                    Current Role (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    id="currentRole"
+                    name="currentRole"
+                    value={formData.currentRole}
+                    onChange={handleChange}
+                    className="form-input"
+                    placeholder="e.g., Senior Software Engineer at Google"
+                    disabled={isSubmitting}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="yearsInTech" className="form-label">
+                    Years in Tech (Optional)
+                  </label>
+                  <select
+                    id="yearsInTech"
+                    name="yearsInTech"
+                    value={formData.yearsInTech}
+                    onChange={handleChange}
+                    className="form-select"
+                    disabled={isSubmitting}
+                  >
+                    <option value="">Select</option>
+                    <option value="0-2">0-2 years</option>
+                    <option value="3-5">3-5 years</option>
+                    <option value="6-10">6-10 years</option>
+                    <option value="10+">10+ years</option>
+                  </select>
+                </div>
               </div>
 
-              <h3 className="form-section-title">Therapeutic Information</h3>
+              <h3 className="form-section-title">Your Goals</h3>
 
               <div className="form-group">
-                <label htmlFor="concerns" className="form-label">
-                  Primary Concerns *
-                </label>
-                <textarea
-                  id="concerns"
-                  name="concerns"
-                  value={formData.concerns}
-                  onChange={handleChange}
-                  className="form-textarea"
-                  placeholder="What brings you to therapy? What would you like to work on?"
-                  disabled={isSubmitting}
-                />
-                {errors.concerns && (
-                  <span className="form-error">{errors.concerns}</span>
-                )}
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="previousTherapy" className="form-label">
-                  Previous Therapy Experience
+                <label htmlFor="businessStage" className="form-label">
+                  Where are you in your journey?
                 </label>
                 <select
-                  id="previousTherapy"
-                  name="previousTherapy"
-                  value={formData.previousTherapy}
+                  id="businessStage"
+                  name="businessStage"
+                  value={formData.businessStage}
                   onChange={handleChange}
                   className="form-select"
                   disabled={isSubmitting}
                 >
-                  <option value="">Select an option</option>
-                  <option value="none">No previous therapy</option>
-                  <option value="past">Past therapy (not currently in therapy)</option>
-                  <option value="current">Currently in therapy</option>
+                  <option value="">Select</option>
+                  <option value="exploring">Just exploring the idea of leaving tech</option>
+                  <option value="idea">Have a business idea, haven't started yet</option>
+                  <option value="side-project">Working on it as a side project</option>
+                  <option value="ready-to-leave">Ready to leave my job and go full-time</option>
+                  <option value="already-left">Already left and building my business</option>
                 </select>
               </div>
 
-              <h3 className="form-section-title">Insurance & Logistics</h3>
-
               <div className="form-group">
-                <label htmlFor="insurance" className="form-label">
-                  Insurance Provider (Optional)
+                <label htmlFor="businessIdea" className="form-label">
+                  Tell me about your business idea or goals *
                 </label>
-                <input
-                  type="text"
-                  id="insurance"
-                  name="insurance"
-                  value={formData.insurance}
+                <textarea
+                  id="businessIdea"
+                  name="businessIdea"
+                  value={formData.businessIdea}
                   onChange={handleChange}
-                  className="form-input"
-                  placeholder="e.g., Blue Cross Blue Shield, Aetna, Self-pay"
+                  className="form-textarea"
+                  placeholder="What kind of business are you thinking about? What problems do you want to solve? What excites you about entrepreneurship?"
                   disabled={isSubmitting}
                 />
+                {errors.businessIdea && (
+                  <span className="form-error">{errors.businessIdea}</span>
+                )}
               </div>
 
               <div className="form-group">
-                <label htmlFor="emergencyContact" className="form-label">
-                  Emergency Contact (Optional)
+                <label className="form-label">
+                  What services are you interested in? (Select all that apply)
                 </label>
-                <input
-                  type="text"
-                  id="emergencyContact"
-                  name="emergencyContact"
-                  value={formData.emergencyContact}
+                <div className="checkbox-group">
+                  {services.map(service => (
+                    <label key={service.value} className="checkbox-label">
+                      <input
+                        type="checkbox"
+                        value={service.value}
+                        checked={formData.servicesInterested.includes(service.value)}
+                        onChange={handleCheckboxChange}
+                        disabled={isSubmitting}
+                      />
+                      {service.label}
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="timeline" className="form-label">
+                  What's your timeline? (Optional)
+                </label>
+                <select
+                  id="timeline"
+                  name="timeline"
+                  value={formData.timeline}
                   onChange={handleChange}
-                  className="form-input"
-                  placeholder="Name and phone number"
+                  className="form-select"
                   disabled={isSubmitting}
-                />
+                >
+                  <option value="">Select</option>
+                  <option value="asap">Ready to start now</option>
+                  <option value="1-3-months">1-3 months</option>
+                  <option value="3-6-months">3-6 months</option>
+                  <option value="6-12-months">6-12 months</option>
+                  <option value="exploring">Just exploring, no timeline yet</option>
+                </select>
               </div>
 
               <div className="form-group">
                 <label htmlFor="howDidYouHear" className="form-label">
-                  How did you hear about us? (Optional)
+                  How did you hear about me? (Optional)
                 </label>
                 <select
                   id="howDidYouHear"
@@ -340,17 +392,17 @@ function NewClient() {
                 >
                   <option value="">Select an option</option>
                   <option value="search">Internet Search</option>
-                  <option value="referral">Referral from friend/family</option>
-                  <option value="doctor">Doctor/Healthcare Provider</option>
-                  <option value="insurance">Insurance Directory</option>
-                  <option value="social">Social Media</option>
+                  <option value="referral">Referral from friend/colleague</option>
+                  <option value="linkedin">LinkedIn</option>
+                  <option value="twitter">Twitter/X</option>
+                  <option value="podcast">Podcast</option>
                   <option value="other">Other</option>
                 </select>
               </div>
 
               <div className="form-group">
                 <label htmlFor="additionalInfo" className="form-label">
-                  Additional Information (Optional)
+                  Anything else you'd like to share? (Optional)
                 </label>
                 <textarea
                   id="additionalInfo"
@@ -358,17 +410,9 @@ function NewClient() {
                   value={formData.additionalInfo}
                   onChange={handleChange}
                   className="form-textarea"
-                  placeholder="Anything else you'd like us to know?"
+                  placeholder="Questions, concerns, or anything else on your mind..."
                   disabled={isSubmitting}
                 />
-              </div>
-
-              <div className="form-disclaimer">
-                <p>
-                  <strong>Note:</strong> This form is not for emergencies. If you are 
-                  experiencing a mental health crisis, please call 988 (Suicide & Crisis Lifeline) 
-                  or go to your nearest emergency room.
-                </p>
               </div>
 
               <button
@@ -376,7 +420,7 @@ function NewClient() {
                 className="btn btn-primary btn-large"
                 disabled={isSubmitting}
               >
-                {isSubmitting ? 'Submitting...' : 'Submit New Client Request'}
+                {isSubmitting ? 'Submitting...' : 'Submit'}
               </button>
             </form>
           </div>
@@ -387,4 +431,3 @@ function NewClient() {
 }
 
 export default NewClient
-

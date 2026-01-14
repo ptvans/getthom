@@ -7,8 +7,8 @@ function Header() {
       <div className="container">
         <nav className="nav">
           <Link to="/" className="logo">
-            <span className="logo-icon">🌿</span>
-            <span className="logo-text">Peaceful Mind Therapy</span>
+            <span className="logo-icon">🚀</span>
+            <span className="logo-text">Coaching with Thom</span>
           </Link>
           
           <ul className="nav-links">
@@ -16,10 +16,10 @@ function Header() {
               <Link to="/" className="nav-link">Home</Link>
             </li>
             <li>
-              <Link to="/book-appointment" className="nav-link">Book Appointment</Link>
+              <a href="https://calendar.app.google/eKw5VvbdXUPmLa5Q8" className="nav-link" target="_blank" rel="noopener noreferrer">Book a Call</a>
             </li>
             <li>
-              <Link to="/new-client" className="nav-link btn btn-primary">New Client</Link>
+              <Link to="/new-client" className="nav-link btn btn-primary">Get Started</Link>
             </li>
           </ul>
         </nav>

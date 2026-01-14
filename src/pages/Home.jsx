@@ -9,17 +9,17 @@ function Home() {
         <div className="container">
           <div className="hero-content">
             <h1 className="hero-title">
-              Your Journey to Wellness Starts Here
+              Ready to Leave Tech and Build Something of Your Own?
             </h1>
             <p className="hero-subtitle">
-              Professional, compassionate therapy in a safe and welcoming environment
+              Expert coaching to help you launch, grow, and fund your next venture
             </p>
             <div className="hero-buttons">
-              <Link to="/book-appointment" className="btn btn-primary btn-large">
-                Book an Appointment
-              </Link>
+              <a href="https://calendar.app.google/eKw5VvbdXUPmLa5Q8" className="btn btn-primary btn-large" target="_blank" rel="noopener noreferrer">
+                Book a Free Consultation
+              </a>
               <Link to="/new-client" className="btn btn-secondary btn-large">
-                New Client Inquiry
+                Get Started
               </Link>
             </div>
           </div>
@@ -29,38 +29,38 @@ function Home() {
       {/* About Section */}
       <section className="page-section">
         <div className="container">
-          <h2 className="section-title">Welcome to Peaceful Mind Therapy</h2>
+          <h2 className="section-title">Your Partner in Building What's Next</h2>
           <p className="section-subtitle">
-            I believe in creating a supportive space where you can explore your thoughts,
-            feelings, and experiences without judgment. Together, we'll work towards your
-            personal goals and emotional well-being.
+            You've built a successful tech career. Now you're ready for something more—your
+            own business, your own terms, your own future. I help professionals like you
+            navigate the transition from employee to entrepreneur.
           </p>
-          
+
           <div className="grid grid-3">
             <div className="card">
-              <div className="card-icon">🤝</div>
-              <h3>Compassionate Care</h3>
-              <p>
-                A safe, non-judgmental environment where you can be yourself
-                and work through challenges at your own pace.
-              </p>
-            </div>
-            
-            <div className="card">
               <div className="card-icon">🎯</div>
-              <h3>Goal-Oriented</h3>
+              <h3>Strategic Planning</h3>
               <p>
-                We'll work together to identify and achieve your personal
-                therapeutic goals, tracking progress along the way.
+                Turn your business idea into a concrete plan with clear milestones,
+                realistic timelines, and actionable steps.
               </p>
             </div>
-            
+
             <div className="card">
-              <div className="card-icon">🌱</div>
-              <h3>Personal Growth</h3>
+              <div className="card-icon">💰</div>
+              <h3>Financial Clarity</h3>
               <p>
-                Develop coping strategies, build resilience, and discover
-                your inner strength through evidence-based practices.
+                Understand your numbers—from startup costs to personal runway
+                to long-term wealth building strategies.
+              </p>
+            </div>
+
+            <div className="card">
+              <div className="card-icon">🚀</div>
+              <h3>Confident Launch</h3>
+              <p>
+                Get the guidance and accountability you need to actually
+                make the leap and build momentum.
               </p>
             </div>
           </div>
@@ -70,40 +70,54 @@ function Home() {
       {/* Services Section */}
       <section className="page-section services-section">
         <div className="container">
-          <h2 className="section-title">Specializations</h2>
-          
+          <h2 className="section-title">How I Can Help</h2>
+
           <div className="grid grid-2">
             <div className="card">
-              <h3>Individual Therapy</h3>
+              <h3>Business Formation</h3>
               <p>
-                One-on-one sessions addressing anxiety, depression, stress management,
-                life transitions, and personal growth. Tailored to your unique needs
-                and circumstances.
+                From choosing the right entity structure to registration and
+                compliance—get your business set up correctly from day one.
               </p>
             </div>
-            
+
             <div className="card">
-              <h3>Cognitive Behavioral Therapy (CBT)</h3>
+              <h3>Business Financial Planning</h3>
               <p>
-                Evidence-based approach to help you identify and change negative
-                thought patterns, develop healthy coping mechanisms, and improve
-                emotional regulation.
+                Build financial models, understand your cash flow needs, and
+                create budgets that set your business up for sustainable growth.
               </p>
             </div>
-            
+
             <div className="card">
-              <h3>Mindfulness-Based Approaches</h3>
+              <h3>Marketing Strategy</h3>
               <p>
-                Incorporating mindfulness and meditation techniques to help you
-                stay present, reduce stress, and enhance overall well-being.
+                Define your target market, craft your message, and build a
+                go-to-market strategy that attracts your ideal customers.
               </p>
             </div>
-            
+
             <div className="card">
-              <h3>Trauma-Informed Care</h3>
+              <h3>Operations & Technology</h3>
               <p>
-                Gentle, compassionate support for working through past traumatic
-                experiences with evidence-based trauma-focused therapies.
+                Leverage your tech background to build efficient systems,
+                choose the right tools, and scale your operations smartly.
+              </p>
+            </div>
+
+            <div className="card">
+              <h3>Personal Financial Planning</h3>
+              <p>
+                Plan your transition financially—build your runway, manage risk,
+                and create a personal investment strategy for long-term wealth.
+              </p>
+            </div>
+
+            <div className="card">
+              <h3>1-on-1 Coaching</h3>
+              <p>
+                Regular coaching sessions to keep you accountable, work through
+                challenges, and maintain momentum on your entrepreneurial journey.
               </p>
             </div>
           </div>
@@ -114,15 +128,15 @@ function Home() {
       <section className="page-section cta-section">
         <div className="container">
           <div className="cta-card">
-            <h2>Ready to Take the First Step?</h2>
+            <h2>Ready to Make the Leap?</h2>
             <p>
-              Starting therapy is a courageous decision. I'm here to support you
-              on your journey to better mental health and well-being.
+              The best time to start planning your exit was yesterday.
+              The second best time is now. Let's talk about your vision.
             </p>
             <div className="cta-buttons">
-              <Link to="/book-appointment" className="btn btn-primary btn-large">
-                Schedule an Introduction Session
-              </Link>
+              <a href="https://calendar.app.google/eKw5VvbdXUPmLa5Q8" className="btn btn-primary btn-large" target="_blank" rel="noopener noreferrer">
+                Schedule a Free 30-Min Consultation
+              </a>
             </div>
           </div>
         </div>
